@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Save Our Blue | Water Pollution Q&A</title>
+    <style>
+        :root {
+            --ocean-deep: #001d3d;
+            --ocean-light: #003566;
+            --hazard-yellow: #ffc300;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, var(--ocean-light), var(--ocean-deep));
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* The "Space Bar" Styling */
+        .search-container {
+            z-index: 10;
+            text-align: center;
+            width: 80%;
+            max-width: 600px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 20px;
+            border-radius: 50px;
+            border: 4px solid var(--hazard-yellow);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.2rem;
+            outline: none;
+            box-shadow: 0 0 20px rgba(255, 195, 0, 0.4);
+        }
+
+        /* Floating Animals */
+        .animal {
+            position: absolute;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            filter: drop-shadow(0 10px 10px rgba(0,0,0,0.5));
+        }
+
+        .animal:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        #turtle { top: 15%; left: 10%; width: 150px; }
+        #fish { bottom: 15%; right: 10%; width: 120px; }
+        #crab { bottom: 10%; left: 20%; width: 100px; }
+
+        .speech-bubble {
+            background: white;
+            color: black;
+            padding: 10px;
+            border-radius: 15px;
+            position: absolute;
+            display: none;
+            font-size: 0.8rem;
+            width: 120px;
+        }
+
+        .title {
+            margin-bottom: 30px;
+            font-size: 3rem;
+            text-shadow: 3px 3px #000;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="title">Ask the Ocean...</h1>
+
+    <div class="search-container">
+        <input type="text" placeholder="Ask a question about water pollution..." id="oceanQuery">
+        <p style="margin-top: 15px; opacity: 0.8;">Example: "What happens to plastic in the sea?"</p>
+    </div>
+
+    <div id="turtle" class="animal">
+        🐢
+        <div class="speech-bubble" style="display:block; top:-40px;">"My tummy hurts from the plastic..."</div>
+        <p style="font-size: 0.8rem;">Sad Turtle</p>
+    </div>
+
+    <div id="fish" class="animal">
+        🐟
+        <div class="speech-bubble" style="display:block; top:-40px;">"I can't breathe in this bag!"</div>
+        <p style="font-size: 0.8rem;">Trapped Fish</p>
+    </div>
+
+    <div id="crab" class="animal">
+        🦀
+        <div class="speech-bubble" style="display:block; top:-40px;">"Where did my home go?"</div>
+        <p style="font-size: 0.8rem;">Homeless Crab</p>
+    </div>
+
+    <script>
+        // Simple logic to "answer" questions
+        const input = document.getElementById('oceanQuery');
+        input.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                alert("The ocean is thinking... (In a real site, this would trigger an AI response about: " + input.value + ")");
+            }
+        });
+    </script>
+</body>
+</html>
